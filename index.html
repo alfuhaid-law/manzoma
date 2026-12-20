@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رصيد عقد الاستشارات القانونية</title>
+<meta name="claude:search" content="صفحة عرض للعميل تبيّن رصيد النقاط في عقد استشارات قانونية سنوي: الرصيد المتبقي والمستخدم وما هو قيد التنفيذ، وسجل الطلبات بتواريخها، وجدول قيمة كل خدمة بالنقاط. للقراءة فقط، بتصميم هادئ باللغة العربية مع شعار ميزان.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13262f);--sea:light-dark(#13242e,#0a161c);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4d5f68,#9fb4bc);--line:light-dark(#dfe1d6,#24404c);--brown:light-dark(#a8551b,#e7b27a);--acc:light-dark(#d6127e,#ff5fb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#eef4f5;padding:22px 0 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:62px;height:62px;flex:none}
+.brand b{display:block;font-size:20px}
+.brand span{font-size:14px;color:#c9d6da}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center;margin-top:24px}
+.hero h1{font-size:clamp(26px,4vw,40px);font-weight:700}
+.hero p{color:#c9d6da;margin:10px 0 0}
+.gauge{background:var(--panel);color:var(--ink);border-radius:14px;padding:22px}
+.big{font-size:clamp(56px,9vw,88px);font-weight:700;line-height:1}
+.big small{font-size:20px;color:var(--mute);font-weight:500}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:16px 0 8px;display:flex}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;background:var(--k)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.figs div{border-top:2px solid var(--line);padding-top:6px}
+.figs b{display:block;font-size:24px}
+.figs span{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><img src="logo.svg" alt=""><div><b>المحامي عبدالله بن عبدالعزيز الفهيد</b><span>استشارات قانونية — شركة منظومة الخبرة الفنية للتجارة والتسويق</span></div></div>
+  <div class="hero">
+   <div>
+    <h1>رصيد عقد الاستشارات القانونية</h1>
+    <p id="period">—</p>
+    <p id="upd" style="font-size:14px"></p>
+   </div>
+   <div class="gauge" aria-live="polite">
+    <div class="big"><span id="remain">—</span> <small>نقطة متبقية من <span id="total">400</span></small></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend"><span style="--k:var(--brown)">مستخدم</span><span style="--k:var(--acc)">قيد التنفيذ</span><span style="--k:var(--line)">متبقٍ</span></div>
+    <div class="figs">
+     <div><b id="used">0</b><span>نقطة مستخدمة</span></div>
+     <div><b id="pend">0</b><span>نقطة قيد التنفيذ</span></div>
+     <div><b id="count">0</b><span>طلب منذ بداية العقد</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding:28px 0 40px}
+section{margin-bottom:34px}
+section h2{font-size:23px;margin-bottom:12px}
+.tools{display:flex;gap:10px;align-items:end;margin-bottom:12px;flex-wrap:wrap}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+select{font:inherit;font-size:16px;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;min-width:200px}
+select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;background:var(--bg)}
+td.pts{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;border:1px solid currentColor;white-space:nowrap}
+.tag.done{color:var(--brown)}.tag.wip{color:var(--acc)}
+.empty{padding:22px;text-align:center;color:var(--mute);background:var(--panel)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px;font-size:15px}
+.sum b{color:var(--brown)}
+.price{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.price div{display:flex;justify-content:space-between;gap:10px;background:var(--panel);padding:10px 12px;border-radius:8px;font-size:15px}
+.price b{white-space:nowrap;color:var(--brown)}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:14px;color:var(--mute)}
+footer a{color:var(--brown)}
+</style>
+<main class="wrap">
+ <section>
+  <h2>سجل الطلبات</h2>
+  <div class="tools"><div><label for="fm">الشهر</label><select id="fm"><option value="">كل الأشهر</option></select></div></div>
+  <div id="list"><div class="empty">جارٍ التحميل…</div></div>
+  <div class="sum" id="sum"></div>
+ </section>
+ <section>
+  <h2>قيمة الخدمات بالنقاط</h2>
+  <div class="price" id="price"></div>
+  <p style="font-size:14px;color:var(--mute);margin-top:10px">تُخصم نقاط الخدمة عند تسليمها. طلبات الصلح والمطالبات والقضايا التي تكون الشركة فيها مدعية خارج نظام النقاط وفق العقد.</p>
+ </section>
+</main>
+<footer><div class="wrap">للاستفسار: المحامي عبدالله الفهيد — جوال <a href="https://wa.me/966551835500">0551835500</a> — البريد aasf5500@gmail.com</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const mName=k=>{const [y,m]=k.split('-');return MONTHS[+m-1]+' '+y};
+const fmtD=s=>{if(!s)return'';const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const pl=n=>n+' '+(n>2&&n<11?'نقاط':n==2?'نقطتان':'نقطة');
+let D=null;
+function render(){
+ const c=D.contract,E=D.entries||[],T=D.topups||[];
+ const extra=T.reduce((a,t)=>a+(+t.points||0),0),total=(c.totalPoints||400)+extra;
+ const used=E.filter(e=>e.status==='done').reduce((a,e)=>a+(+e.points||0),0);
+ const pend=E.filter(e=>e.status==='wip').reduce((a,e)=>a+(+e.points||0),0);
+ $('total').textContent=total;$('remain').textContent=total-used;$('used').textContent=used;$('pend').textContent=pend;$('count').textContent=E.length;
+ const p=v=>Math.max(0,Math.min(100,v/total*100));
+ $('bar').innerHTML=`<i style="width:${p(used)}%;background:var(--brown)"></i><i style="width:${p(pend)}%;background:var(--acc)"></i>`;
+ $('period').textContent=`مدة العقد: من ${fmtD(c.startDate)} إلى ${fmtD(c.endDate)}${extra?` — منها ${extra} نقطة إضافية`:''}`;
+ if(D.updatedAt){const u=new Date(D.updatedAt);$('upd').textContent='آخر تحديث: '+u.toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'})}
+ const months=[...new Set(E.map(e=>(e.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
+ const fm=$('fm').value;
+ $('fm').innerHTML='<option value="">كل الأشهر</option>'+months.map(m=>`<option value="${m}"${m===fm?' selected':''}>${mName(m)}</option>`).join('');
+ const rows=E.filter(e=>!fm||(e.date||'').startsWith(fm)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('list').innerHTML=rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>الخدمة</th><th>الطلب</th><th>مقدّم الطلب</th><th>الوسيلة</th><th>النقاط</th><th>الحالة</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${esc(fmtD(e.date))}</td><td>${esc(e.serviceName)}${e.qty>1?' × '+esc(e.qty):''}</td><td>${esc(e.note)}</td><td>${esc(e.by)}</td><td>${esc(e.channel)}</td><td class="pts">${esc(e.points)}</td><td><span class="tag ${e.status==='done'?'done':'wip'}">${e.status==='done'?'مُسلّم':'قيد التنفيذ'}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لا توجد طلبات مسجلة بعد.</div>';
+ const mu=rows.filter(e=>e.status==='done').reduce((a,e)=>a+(+e.points||0),0);
+ $('sum').innerHTML=fm?`<span>طلبات ${esc(mName(fm))}: <b>${rows.length}</b></span><span>النقاط المخصومة في الشهر: <b>${mu}</b></span>`:'';
+ $('price').innerHTML=(D.services||[]).map(s=>`<div><span>${esc(s.name)}</span><b>${esc(pl(+s.points))}</b></div>`).join('');
+}
+$('fm').onchange=render;
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('list').innerHTML='<div class="empty">تعذّر تحميل البيانات، حدّث الصفحة.</div>'});
+}
+</script>
+</body>
+</html>
